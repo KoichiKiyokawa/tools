@@ -10,5 +10,6 @@
     "strict": true,
     "checkJs": true,
     "moduleResolution": "bundler"
-  }
+  },
+  "exclude": ["node_modules", "web"]
 }
