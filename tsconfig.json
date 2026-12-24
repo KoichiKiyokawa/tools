@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "types": ["bun"],
+    "skipLibCheck": true,
+    "strict": true,
+    "checkJs": true,
+    "moduleResolution": "bundler"
+  }
+}

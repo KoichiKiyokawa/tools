@@ -3,10 +3,14 @@
   "version": "0.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
   "author": "K.Kiyokawa",
   "license": "MIT",
+  "type": "module",
   "devDependencies": {
-    "zx": "4.3.0"
+    "@types/bun": "1.5.0",
+    "typescript": "7.0.2"
+  },
+  "prettier": {
+    "printWidth": 120
   }
 }
