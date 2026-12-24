@@ -1,4 +1,4 @@
-import { chalk, fetch, question } from "zx";
+import { styleText } from "node:util";
 
 const allEnglishWords = await fetch("https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt")
   .then((r) => r.text())
@@ -13,8 +13,8 @@ console.log("For example, wo(r)l[d]");
 
 let candidates = fiveLengthWords;
 let alreadyTypedCharacters: string[] = [];
-while (true) {
-  const wordleResponse: string = await question("> ");
+process.stdout.write("> ");
+for await (const wordleResponse of console) {
   try {
     const currentStepHints: WordleHint[] = parseWordleResponse(wordleResponse);
     alreadyTypedCharacters = [
@@ -22,7 +22,7 @@ while (true) {
     ];
     candidates = updateCandidates(candidates, currentStepHints);
     if (candidates.length === 1) {
-      console.log(chalk.green(`Answer is "${candidates[0]}"`));
+      console.log(styleText("green", `Answer is "${candidates[0]}"`));
     } else {
       console.log("candidates:");
       console.log(candidates);
@@ -30,8 +30,9 @@ while (true) {
       console.log(getNextInputRecommendations(fiveLengthWords, alreadyTypedCharacters));
     }
   } catch (err) {
-    console.log(chalk.red((err as Error).message));
+    console.log(styleText("red", (err as Error).message));
   }
+  process.stdout.write("> ");
 }
 
 type WordleHint = { character: string } & ({ index: number } | { notIndex: number });

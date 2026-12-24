@@ -1,10 +1,14 @@
 {
   "compilerOptions": {
     "noEmit": true,
-    "module": "ESNext",
-    "target": "ES2017",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "types": ["bun"],
+    "skipLibCheck": true,
     "strict": true,
     "checkJs": true,
-    "moduleResolution": "node"
+    "moduleResolution": "bundler"
   }
 }
