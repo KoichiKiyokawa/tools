@@ -1,5 +1,3 @@
-import "zx/globals";
-
 /** @typedef {{ repository_url: string, pull_request: { html_url: string } }} IssueItem */
 
 const ENDPOINT = "https://api.github.com/search/issues";
@@ -31,5 +29,5 @@ function fetchPrList(page) {
   return fetch(
     ENDPOINT + "?" + new URLSearchParams({ q, status: "all", owned: "false", per_page: "100", page: String(page) }),
     { headers: { accept: "application/vnd.github.v3+json" } }
-  ).then((r) => r.json());
+  ).then((r) => /** @type {Promise<{ message?: string, items: IssueItem[] }>} */ (r.json()));
 }
