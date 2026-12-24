@@ -1,8 +1,12 @@
 // next exportしたあと、このファイルを実行する
 // outディレクトリ配下のhtmlファイルのパスから、firebase.jsonのリライトの設定を動的に生成する
-import { globby, fs } from "zx";
+import { Glob } from "bun";
 
-const htmlFilePaths = globby.globbySync("**/*.html", { cwd: "./out" });
+// リライトは先頭から順に評価されるので、動的ルート([id]など)が静的ルートより後ろに来るように並べる
+const sortKey = (path: string) => path.replaceAll("[", "\uffff");
+const htmlFilePaths = [...new Glob("**/*.html").scanSync({ cwd: "./out" })].sort((a, b) =>
+  sortKey(a) < sortKey(b) ? -1 : 1
+);
 
 console.log(htmlFilePaths);
 
@@ -25,4 +29,4 @@ const baseFirebaseJson = {
   },
 };
 
-fs.writeJSONSync("./firebase.json", baseFirebaseJson, { spaces: 2 });
+await Bun.write("./firebase.json", JSON.stringify(baseFirebaseJson, null, 2) + "\n");
