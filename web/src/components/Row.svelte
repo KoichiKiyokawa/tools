@@ -1,18 +1,31 @@
 <script lang="ts">
+  import { untrack } from "svelte"
+  import type { MouseEventHandler } from "svelte/elements"
   import { COLUMN_COUNT } from "../constants"
-  import { transitState, WordleHint } from "../utils"
+  import { transitState, type WordleHint } from "../utils"
   import Tile from "./Tile.svelte"
 
-  /** @bind */
-  export let hints: (WordleHint | null)[]
-  export let focus: boolean = false
+  let {
+    hints = $bindable(),
+    focus = false,
+    onclick,
+  }: {
+    hints: (WordleHint | null)[]
+    focus?: boolean
+    onclick?: MouseEventHandler<HTMLDivElement>
+  } = $props()
 
-  $: if (focus) dummyInputElement?.focus()
+  let inputing: string = $state("")
+  let dummyInputElement: HTMLInputElement | undefined = $state()
 
-  let inputing: string = ""
-  let dummyInputElement: HTMLInputElement
+  $effect(() => {
+    if (focus) dummyInputElement?.focus()
+  })
 
-  $: handleInputChange(inputing)
+  $effect(() => {
+    const _inputing = inputing
+    untrack(() => handleInputChange(_inputing))
+  })
 
   function handleInputChange(_inputing: string) {
     if (_inputing.length > 5) inputing = _inputing.substring(0, 5)
@@ -28,7 +41,7 @@
 </script>
 
 <svelte:window
-  on:keydown={(e) => {
+  onkeydown={(e) => {
     if (focus && /[a-z]/.test(e.key)) dummyInputElement?.focus()
   }}
 />
@@ -40,12 +53,12 @@
     disabled={!focus}
     class="dummy-input"
   />
-  <div class="row" class:focus on:click>
+  <div class={["row", { focus }]} {onclick}>
     {#each hints as hint}
       <Tile
         character={hint?.character ?? ""}
         state={hint?.state ?? "empty"}
-        on:click={() => {
+        onclick={() => {
           if (hint !== null) hint.state = transitState(hint.state)
         }}
       />

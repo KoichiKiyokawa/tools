@@ -1,11 +1,19 @@
 <script lang="ts">
+  import type { MouseEventHandler } from "svelte/elements"
   import type { State } from "../utils"
 
-  export let character: string
-  export let state: State | "empty" = "empty"
+  let {
+    character,
+    state = "empty",
+    onclick,
+  }: {
+    character: string
+    state?: State | "empty"
+    onclick?: MouseEventHandler<HTMLDivElement>
+  } = $props()
 </script>
 
-<div role="button" class="tile {state}" on:click>
+<div role="button" class="tile {state}" {onclick}>
   {character}
 </div>
 
