@@ -9,7 +9,7 @@
         "@tsconfig/svelte": "^2.0.1",
         "svelte": "^3.44.0",
         "svelte-check": "^2.2.7",
-        "svelte-preprocess": "^4.9.8",
+        "svelte-preprocess": "^6.0.0",
         "tslib": "^2.3.1",
         "typescript": "^4.4.4",
         "vite": "^3.2.0",
@@ -223,7 +223,7 @@
 
     "svelte-hmr": ["svelte-hmr@0.15.3", "https://npm.flatt.tech/svelte-hmr/-/svelte-hmr-0.15.3.tgz", { "peerDependencies": { "svelte": "^3.19.0 || ^4.0.0" } }, "sha512-41snaPswvSf8TJUhlkoJBekRrABDXDMdpNpT2tfHIv4JuhgvHqLMhEPGtaQn0BmbNSTkuz2Ed20DF2eHw0SmBQ=="],
 
-    "svelte-preprocess": ["svelte-preprocess@4.10.7", "https://npm.flatt.tech/svelte-preprocess/-/svelte-preprocess-4.10.7.tgz", { "dependencies": { "@types/pug": "^2.0.4", "@types/sass": "^1.16.0", "detect-indent": "^6.0.0", "magic-string": "^0.25.7", "sorcery": "^0.10.0", "strip-indent": "^3.0.0" }, "peerDependencies": { "@babel/core": "^7.10.2", "coffeescript": "^2.5.1", "less": "^3.11.3 || ^4.0.0", "node-sass": "*", "postcss": "^7 || ^8", "postcss-load-config": "^2.1.0 || ^3.0.0 || ^4.0.0", "pug": "^3.0.0", "sass": "^1.26.8", "stylus": "^0.55.0", "sugarss": "^2.0.0", "svelte": "^3.23.0", "typescript": "^3.9.5 || ^4.0.0" }, "optionalPeers": ["@babel/core", "coffeescript", "less", "node-sass", "postcss", "postcss-load-config", "pug", "sass", "stylus", "sugarss", "typescript"], "hasInstallScript": true }, "sha512-sNPBnqYD6FnmdBrUmBCaqS00RyCsCpj2BG58A1JBswNF7b0OKviwxqVrOL/CKyJrLSClrSeqQv5BXNg2RUbPOw=="],
+    "svelte-preprocess": ["svelte-preprocess@6.0.6", "", { "peerDependencies": { "@babel/core": "^7.10.2", "coffeescript": "^2.5.1", "less": "^3.11.3 || ^4.0.0", "postcss": "^7 || ^8", "postcss-load-config": ">=3", "pug": "^3.0.0", "sass": "^1.26.8", "stylus": ">=0.55", "sugarss": "^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0", "svelte": "^4.0.0 || ^5.0.0-next.100 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0" }, "optionalPeers": ["@babel/core", "coffeescript", "less", "postcss", "postcss-load-config", "pug", "sass", "stylus", "sugarss", "typescript"], "hasInstallScript": true }, "sha512-LPHkzQFTATAgUG954hJmNYrfG1Yt6jV8pR4QAx1fCK2ATZKbedopInM4htHw/Aow+x37spXSAKSKRWubVBGvtQ=="],
 
     "to-regex-range": ["to-regex-range@5.0.1", "https://npm.flatt.tech/to-regex-range/-/to-regex-range-5.0.1.tgz", { "dependencies": { "is-number": "^7.0.0" } }, "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ=="],
 
@@ -239,6 +239,8 @@
 
     "wrappy": ["wrappy@1.0.2", "https://npm.flatt.tech/wrappy/-/wrappy-1.0.2.tgz", {}, "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ=="],
 
-    "svelte-preprocess/magic-string": ["magic-string@0.25.9", "https://npm.flatt.tech/magic-string/-/magic-string-0.25.9.tgz", { "dependencies": { "sourcemap-codec": "^1.4.8" } }, "sha512-RmF0AsMzgt25qzqqLc1+MbHmhdx0ojF2Fvs4XnOqz2ZOBXzzkEwc/dJQZCYHAn7v1jbVOjAZfK8msRn4BxO4VQ=="],
+    "svelte-check/svelte-preprocess": ["svelte-preprocess@4.10.7", "https://npm.flatt.tech/svelte-preprocess/-/svelte-preprocess-4.10.7.tgz", { "dependencies": { "@types/pug": "^2.0.4", "@types/sass": "^1.16.0", "detect-indent": "^6.0.0", "magic-string": "^0.25.7", "sorcery": "^0.10.0", "strip-indent": "^3.0.0" }, "peerDependencies": { "@babel/core": "^7.10.2", "coffeescript": "^2.5.1", "less": "^3.11.3 || ^4.0.0", "node-sass": "*", "postcss": "^7 || ^8", "postcss-load-config": "^2.1.0 || ^3.0.0 || ^4.0.0", "pug": "^3.0.0", "sass": "^1.26.8", "stylus": "^0.55.0", "sugarss": "^2.0.0", "svelte": "^3.23.0", "typescript": "^3.9.5 || ^4.0.0" }, "optionalPeers": ["@babel/core", "coffeescript", "less", "node-sass", "postcss", "postcss-load-config", "pug", "sass", "stylus", "sugarss", "typescript"], "hasInstallScript": true }, "sha512-sNPBnqYD6FnmdBrUmBCaqS00RyCsCpj2BG58A1JBswNF7b0OKviwxqVrOL/CKyJrLSClrSeqQv5BXNg2RUbPOw=="],
+
+    "svelte-check/svelte-preprocess/magic-string": ["magic-string@0.25.9", "https://npm.flatt.tech/magic-string/-/magic-string-0.25.9.tgz", { "dependencies": { "sourcemap-codec": "^1.4.8" } }, "sha512-RmF0AsMzgt25qzqqLc1+MbHmhdx0ojF2Fvs4XnOqz2ZOBXzzkEwc/dJQZCYHAn7v1jbVOjAZfK8msRn4BxO4VQ=="],
   }
 }
