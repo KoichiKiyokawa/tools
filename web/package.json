@@ -10,12 +10,13 @@
     "create:dictionary": "bun scripts/create-five-words.mjs"
   },
   "devDependencies": {
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
     "@tsconfig/svelte": "^5.0.9",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "tslib": "^2.3.1",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
   "prettier": {
