@@ -1,29 +1,31 @@
 <script lang="ts">
-  import { onMount } from "svelte"
   import Row from "./components/Row.svelte"
   import { COLUMN_COUNT, ROW_COUNT } from "./constants"
   import {
     getNextInputRecommendations,
     updateCandidates,
-    WordleHint,
+    type WordleHint,
   } from "./utils"
   import { fiveLengthWords } from "./dictionary"
 
-  let candidates: string[] = fiveLengthWords
-  let allStepHints: (WordleHint | null)[][] = Array(ROW_COUNT).fill(
-    Array(COLUMN_COUNT).fill(null)
+  let candidates: string[] = $state(fiveLengthWords)
+  let allStepHints: (WordleHint | null)[][] = $state(
+    Array(ROW_COUNT).fill(Array(COLUMN_COUNT).fill(null))
   )
-  let recommendations: string[] = []
+  let recommendations: string[] = $state([])
 
-  $: currentStepHints = allStepHints[allStepHints.length - 1].flatMap(
-    (hint) => hint ?? []
+  let currentStepHints = $derived(
+    allStepHints[allStepHints.length - 1].flatMap((hint) => hint ?? [])
   )
 
-  $: alreadyTypedCharacters = [
+  let alreadyTypedCharacters = $derived([
     ...new Set(allStepHints.flat().flatMap((hint) => hint?.character ?? [])),
-  ]
+  ])
 
-  let focusedFlags: boolean[] = [true, ...Array(ROW_COUNT - 1).fill(false)]
+  let focusedFlags: boolean[] = $state([
+    true,
+    ...Array(ROW_COUNT - 1).fill(false),
+  ])
 
   function solve() {
     candidates = updateCandidates(candidates, currentStepHints)
@@ -33,14 +35,16 @@
     )
   }
 
-  $: console.log(allStepHints)
+  $effect(() => {
+    console.log($state.snapshot(allStepHints))
+  })
 </script>
 
-{#each allStepHints as hints, rowIndex}
+{#each allStepHints as _, rowIndex}
   <Row
-    bind:hints
+    bind:hints={allStepHints[rowIndex]}
     focus={focusedFlags[rowIndex]}
-    on:click={() => {
+    onclick={() => {
       if (
         rowIndex > 0 &&
         allStepHints[rowIndex - 1].some((hint) => hint === null)
